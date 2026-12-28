@@ -5,3 +5,4 @@ run/
 *.iml
 dist/work/
 .tools/
+build-logs/

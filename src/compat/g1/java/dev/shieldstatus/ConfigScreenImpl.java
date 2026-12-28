@@ -77,11 +77,6 @@ final class ConfigScreenImpl extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g) {
-        // keep the world visible so changes can be previewed on the live HUD
-    }
-
-    @Override
     public boolean isPauseScreen() {
         return false;
     }
