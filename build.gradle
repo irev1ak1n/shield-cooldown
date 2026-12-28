@@ -1,0 +1,66 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2' apply false
+    id 'java'
+}
+
+def mc = (findProperty('mc') ?: '1.20.1') as String
+def cfg = new JsonSlurper().parse(file('versions.json'))[mc]
+if (cfg == null) throw new GradleException("Unknown mc version $mc")
+def unobf = mc.startsWith('26.')
+def javaVer = cfg.java as int
+
+apply plugin: unobf ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'
+
+version = "${property('mod_version')}+mc${mc}"
+base { archivesName = 'shieldstatus' }
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    if (!unobf) {
+        mappings loom.officialMojangMappings()
+    }
+    def loaderDep = "net.fabricmc:fabric-loader:${cfg.loader ?: '0.18.4'}"
+    def apiDep = "net.fabricmc.fabric-api:fabric-api:${cfg.fabricApi}"
+    if (unobf) {
+        implementation loaderDep
+        implementation apiDep
+    } else {
+        modImplementation loaderDep
+        modImplementation apiDep
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'core/src/main/java'
+            srcDir 'src/common/java'
+            srcDir "src/compat/${cfg.group}/java"
+        }
+        resources {
+            srcDir 'src/common/resources'
+            srcDir "src/compat/${cfg.group}/resources"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaVer
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def props = [version: project.version, mc: mc, minMc: cfg.minMc ?: mc, maxMc: cfg.maxMc ?: mc, javaVer: javaVer, apiDepends: cfg.apiRange ?: '*', mcRange: cfg.mcRange ?: mc, mixinLevel: (javaVer == 17 ? 'JAVA_17' : 'JAVA_21')]
+    inputs.properties props
+    filesMatching(['fabric.mod.json', '*.mixins.json']) { expand props }
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_shieldstatus" } }
+}

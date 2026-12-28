@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "shieldstatus",
+  "version": "${version}",
+  "name": "ShieldStatus",
+  "description": "Client-side HUD for shield status, cooldowns and durability.",
+  "authors": ["ShieldStatus contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.shieldstatus.ShieldStatusMod"] },
+  "mixins": [ { "config": "shieldstatus.mixins.json", "environment": "client" } ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "${mcRange}",
+    "java": ">=${javaVer}",
+    "fabric-api": "*"
+  }
+}
