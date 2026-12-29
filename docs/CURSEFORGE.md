@@ -8,7 +8,7 @@ Your shield changes color to show its state, so you can tell at a glance whether
 
 It tints the shield in your hand (both hands) and its icon in the hotbar and inventory. Texture, shape and animations stay vanilla. Only your own shields are changed.
 
-In first person the shield rests low at the bottom of the screen and rises to the normal position while you block (both hands). Third person and icons are unchanged.
+In first person the shield rests low at the bottom of the screen and rises slightly, staying below the vanilla position, while you block (both hands). Third person and icons are unchanged.
 
 No menus, no HUD, no sounds, no settings.
 
