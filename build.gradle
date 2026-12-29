@@ -90,6 +90,14 @@ processResources {
     filesMatching(['fabric.mod.json', '*.mixins.json']) { expand props }
 }
 
+processResources {
+    doLast {
+        def f = new File(destinationDir, 'META-INF/shieldstatus-build.properties')
+        f.parentFile.mkdirs()
+        f.text = "minecraft=${mc}\nversion=${project.version}\ngroup=${cfg.group}\njava=${javaVer}\nfabricApi=${cfg.fabricApi}\n"
+    }
+}
+
 jar {
     from('LICENSE') { rename { "${it}_shieldstatus" } }
 }

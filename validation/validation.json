@@ -1,0 +1,103 @@
+{
+  "1.20": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.20.1": {
+    "devLaunch": true,
+    "scenario": true,
+    "manual": "not done",
+    "notes": "Scripted defender/attacker run on two real clients and a vanilla server (no mod on the server); results reviewed during the run, raw logs not kept."
+  },
+  "1.20.2": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.20.3": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.20.4": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.20.5": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.20.6": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.1": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.2": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.3": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.4": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.5": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.6": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.7": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.8": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.9": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.10": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "1.21.11": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "not done"
+  },
+  "26.3": {
+    "devLaunch": true,
+    "scenario": false,
+    "manual": "pending (owner will test)"
+  }
+}
