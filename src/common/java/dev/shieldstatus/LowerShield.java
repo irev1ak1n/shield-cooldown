@@ -7,11 +7,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Keeps the first-person shield low: lowest while held, slightly higher while blocking. */
+/** Keeps the first-person shield low: heights come from the settings. */
 public final class LowerShield {
-    private static final float HOLD_DROP = 0.25f;
-    private static final float BLOCK_RISE = 0.02f;
-    private static final float BLOCK_DROP = HOLD_DROP - BLOCK_RISE;
     private static final float EASE = 0.3f;
     private static final float[] drop = new float[2];
 
@@ -22,13 +19,17 @@ public final class LowerShield {
         if (stack == null || !stack.is(Items.SHIELD)) {
             return;
         }
+        int i = hand == InteractionHand.MAIN_HAND ? 0 : 1;
+        if (!ShieldConfig.lowerEnabled) {
+            drop[i] = 0f;
+            return;
+        }
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
         }
         boolean raised = player.isUsingItem() && player.getUsedItemHand() == hand;
-        int i = hand == InteractionHand.MAIN_HAND ? 0 : 1;
-        drop[i] += ((raised ? BLOCK_DROP : HOLD_DROP) - drop[i]) * EASE;
+        drop[i] += ((float) (raised ? ShieldConfig.blockDrop : ShieldConfig.holdDrop) - drop[i]) * EASE;
         poseStack.translate(0f, -drop[i], 0f);
     }
 }

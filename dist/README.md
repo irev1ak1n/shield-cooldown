@@ -1,6 +1,6 @@
 # ShieldStatus
 
-A small client-side Fabric mod that colors your shield by its current state. That is all it does.
+A small client-side Fabric mod that colors your shield by its current state and lowers it in first person. Both can be changed in an in-game settings menu.
 
 | Color | Meaning |
 |---|---|
@@ -14,9 +14,26 @@ Only your own shields are affected. Other players' shields look the same as in v
 
 ## Lower shield
 
-In first person the shield rests low at the bottom of the screen, so it takes up much less of your view. When you raise it to block, it moves up a little (still well below the vanilla position, with the normal blocking animation), then drops back down when you let go. This works for the main hand and the offhand, and is on by default. Third-person view, the hotbar and inventory icons, and shield mechanics are not changed.
+In first person the shield rests low at the bottom of the screen, so it takes up much less of your view. When you raise it to block, it moves up a little (still well below the vanilla position, with the normal blocking animation), then drops back down when you let go. This works for the main hand and the offhand, and is on by default and adjustable in the settings menu. Third-person view, the hotbar and inventory icons, and shield mechanics are not changed.
 
-There are no menus, HUD elements, sounds or settings.
+There are no HUD elements or sounds.
+
+## Settings menu
+
+Open it with the **O** key (change it under Options > Controls > Key Binds > ShieldStatus), or with the config button in Mod Menu if you have it installed. Mod Menu is optional. Fabric API is the only required dependency.
+
+**Shield Position**
+- *Lower Shield* turns the lowering on or off. Off gives the vanilla position and keeps your heights.
+- *Holding Height* and *Blocking Height* set how far the first-person shield is lowered, from 0.00 (vanilla) to 0.60 in steps of 0.01. Defaults are 0.25 and 0.23. The two are independent.
+
+**Shield Colors**
+- *Shield Coloring* turns the tint on or off. Off gives vanilla colors and keeps your colors.
+- Pick a state (Enabled, Disabled, Blocking Delay), then set its color with the Red, Green and Blue sliders (0 to 255) or the hex box (`#RRGGBB`, `RRGGBB` or `#RGB`). The sliders and the hex box stay in sync, and the swatch shows the result. Invalid or half-typed hex is ignored and shown in red. *Reset* restores that state's default.
+- Defaults: Enabled `#40FF40`, Disabled `#FF2626`, Blocking Delay `#FFE61A`.
+
+Changes apply right away. *Reset All to Defaults* restores everything, and *Done* or Escape closes the menu.
+
+Settings are saved in `config/shieldstatus.json` when you close the menu and are loaded when the game starts. A missing, incomplete or broken file falls back to the defaults (a broken file is renamed to `shieldstatus.json.broken`). Nothing is sent over the network.
 
 ## Requirements
 
@@ -66,11 +83,13 @@ Each jar is built for exactly one Minecraft version. Use the jar that matches yo
 
 
 
+
 ## Known limitations
 
 - The tint is a color multiplier on the vanilla texture, so the result depends on the shield's own colors. Shields with banner patterns are tinted too, but on 1.21.9 and newer the pattern layer keeps its own colors.
 - Cooldown is vanilla's own item cooldown, so every shield you carry turns red together.
 - On 1.21.6 and newer, shield icons are redrawn every frame so the color can change at once. That costs a little rendering time per visible shield icon.
+- The settings menu is built from vanilla widgets and has no live shield preview. It needs a GUI height of about 176 or more; at a very high GUI scale on a small window some controls can be cut off.
 - Not combined with other mods that replace the shield renderer.
 
 ## Building

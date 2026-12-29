@@ -41,6 +41,9 @@ sourceSets {
         java {
             srcDir 'src/common/java'
             srcDir "src/compat/${cfg.group}/java"
+            srcDir "src/gui/${cfg.gui}/java"
+            srcDir "src/keys/${cfg.keys}/java"
+            srcDir 'src/stubs/modmenu/java'
         }
         resources {
             srcDir 'src/common/resources'
@@ -69,6 +72,7 @@ processResources {
 }
 
 jar {
+    exclude 'com/terraformersmc/**'
     from('LICENSE') { rename { "${it}_shieldstatus" } }
 }
 

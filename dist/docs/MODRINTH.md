@@ -10,7 +10,9 @@ It tints the shield in your hand (both hands) and its icon in the hotbar and inv
 
 In first person the shield rests low at the bottom of the screen and rises slightly, staying below the vanilla position, while you block (both hands). Third person and icons are unchanged.
 
-No menus, no HUD, no sounds, no settings.
+**Settings menu.** Press O (rebindable) or use the Mod Menu button to set the shield heights (holding and blocking) and the color of each state with RGB sliders or hex. Everything saves to a config file. Mod Menu is optional.
+
+No HUD, no sounds.
 
 **Client-side only.** Works on any server. Requires Fabric API.
 

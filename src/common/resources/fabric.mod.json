@@ -3,15 +3,20 @@
   "id": "shieldstatus",
   "version": "${version}",
   "name": "ShieldStatus",
-  "description": "Colors your shield by state: green when ready, yellow while it is being raised, red while it is on cooldown.",
+  "description": "Colors your shield by state and lowers it in first person. Both are adjustable in an in-game settings screen.",
   "authors": ["Illia Reviakin"],
   "license": "MIT",
   "environment": "client",
+  "entrypoints": {
+    "client": [ "dev.shieldstatus.ShieldStatusClient" ],
+    "modmenu": [ "dev.shieldstatus.ModMenuEntry" ]
+  },
   "mixins": [ { "config": "shieldstatus.mixins.json", "environment": "client" } ],
   "depends": {
     "fabricloader": ">=0.15.0",
     "minecraft": "${mcRange}",
     "java": ">=${javaVer}",
     "fabric-api": "*"
-  }
+  },
+  "suggests": { "modmenu": "*" }
 }

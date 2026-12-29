@@ -10,11 +10,6 @@ import net.minecraft.world.item.Items;
  * Render hooks call begin() before a shield is drawn and end() after it.
  */
 public final class ShieldTint {
-    // Per-channel multipliers applied on top of the vanilla shield texture.
-    private static final float[] GREEN = {0.25f, 1.0f, 0.25f};
-    private static final float[] YELLOW = {1.0f, 0.9f, 0.1f};
-    private static final float[] RED = {1.0f, 0.15f, 0.15f};
-
     private static float[] current;
 
     private ShieldTint() {
@@ -39,7 +34,7 @@ public final class ShieldTint {
     }
 
     public static void begin(ItemStack stack) {
-        current = isLocalShield(stack) ? colorFor(stack) : null;
+        current = ShieldConfig.colorEnabled && isLocalShield(stack) ? colorFor(stack) : null;
     }
 
     public static void end() {
@@ -49,10 +44,10 @@ public final class ShieldTint {
     private static float[] colorFor(ItemStack stack) {
         Player player = Minecraft.getInstance().player;
         if (Compat.onCooldown(player, stack)) {
-            return RED;
+            return ShieldConfig.multiplier(ShieldConfig.DISABLED);
         }
         boolean raising = player.isUsingItem() && player.getUseItem() == stack && !player.isBlocking();
-        return raising ? YELLOW : GREEN;
+        return ShieldConfig.multiplier(raising ? ShieldConfig.DELAY : ShieldConfig.READY);
     }
 
     public static float red(float value) {
