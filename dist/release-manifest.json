@@ -273,7 +273,7 @@
     {
       "minecraft": "26.3",
       "jar": "jars/shieldstatus-1.0.0+mc26.3.jar",
-      "sha256": "44d768d05dbb6c4c7459885ef09d438a9bd8f792c6e77bf9639cf78af1fac6eb",
+      "sha256": "20bf71ae4271634efb59b110d605ec641f035fccb7c761c18d844d4218a2a569",
       "java": 25,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",

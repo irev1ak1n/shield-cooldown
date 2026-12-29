@@ -11,8 +11,8 @@ public class ShieldSpecialRendererMixin {
     private static final String SUBMIT =
             "submit(Lnet/minecraft/core/component/DataComponentMap;Lcom/mojang/blaze3d/vertex/PoseStack;"
                     + "Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V";
-    private static final String COLLECTOR = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel:";
-    private static final String ORDERED = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel:";
+    private static final String COLLECTOR = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel";
+    private static final String ORDERED = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel";
     private static final String BY_RENDER_TYPE =
             "(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;"
                     + "Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V";
