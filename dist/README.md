@@ -85,6 +85,7 @@ Each jar is built for exactly one Minecraft version. Use the jar that matches yo
 
 
 
+
 ## Known limitations
 
 - The tint is a color multiplier on the vanilla texture, so the result depends on the shield's own colors. Shields with banner patterns are tinted too, but on 1.21.9 and newer the pattern layer keeps its own colors.

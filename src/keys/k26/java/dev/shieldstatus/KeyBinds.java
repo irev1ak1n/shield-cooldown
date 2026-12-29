@@ -13,6 +13,6 @@ final class KeyBinds {
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath("shieldstatus", "main"));
         return KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.shieldstatus.open", InputConstants.Type.KEYBOARD, 75, category));
+                "key.shieldstatus.open", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, category));
     }
 }
