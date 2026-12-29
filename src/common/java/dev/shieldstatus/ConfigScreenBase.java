@@ -45,7 +45,7 @@ public abstract class ConfigScreenBase extends Screen {
     protected int titleY = 8;
 
     protected ConfigScreenBase(Screen parent) {
-        super(Component.literal("ShieldStatus"));
+        super(Component.literal("Shield Settings"));
         this.parent = parent;
     }
 
@@ -93,14 +93,18 @@ public abstract class ConfigScreenBase extends Screen {
         addToggle(x0, top, w, "Lower Shield", () -> ShieldConfig.lowerEnabled, ShieldConfig::setLowerEnabled,
                 "Lowers the first-person shield. Off restores the vanilla position; your heights are kept");
 
-        addSlider(new ValueSlider(x0, top + step, w, "Holding Height", ShieldConfig.MAX_DROP, 2,
-                ShieldConfig.holdDrop, v -> v == 0 ? "0.00 (vanilla)" : String.format(Locale.ROOT, "%.2f down", v),
-                ShieldConfig::setHold),
-                "How far the shield is lowered while you are not blocking. 0 is the vanilla position");
-        addSlider(new ValueSlider(x0, top + step * 2, w, "Blocking Height", ShieldConfig.MAX_DROP, 2,
-                ShieldConfig.blockDrop, v -> v == 0 ? "0.00 (vanilla)" : String.format(Locale.ROOT, "%.2f down", v),
-                ShieldConfig::setBlock),
+        addSlider(new ValueSlider(x0, top + step, w, "Holding Height", 100, 0,
+                ShieldConfig.holdDrop / ShieldConfig.MAX_HOLD * 100, ConfigScreenBase::percent,
+                p -> ShieldConfig.setHold(p / 100 * ShieldConfig.MAX_HOLD)),
+                "How far the shield is lowered while you are not blocking. 0% is the vanilla position, 100% is the lowest");
+        addSlider(new ValueSlider(x0, top + step * 2, w, "Blocking Height", 100, 0,
+                ShieldConfig.blockDrop / ShieldConfig.MAX_DROP * 100, ConfigScreenBase::percent,
+                p -> ShieldConfig.setBlock(p / 100 * ShieldConfig.MAX_DROP)),
                 "How far the shield is lowered while you are blocking. Independent of the holding height");
+    }
+
+    private static String percent(double v) {
+        return Math.round(v) + "%";
     }
 
     private void buildColors(int x0, int top, int step, int w) {
@@ -213,7 +217,7 @@ public abstract class ConfigScreenBase extends Screen {
 
     protected void paint(Painter p) {
         if (showTitle) {
-            Component title = Component.literal("ShieldStatus Settings");
+            Component title = Component.literal("Shield Settings");
             p.text(title, (width - font.width(title)) / 2, titleY, 0xFFFFFFFF);
         }
         if (showSwatch) {

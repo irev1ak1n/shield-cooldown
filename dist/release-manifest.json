@@ -7,7 +7,7 @@
     {
       "minecraft": "1.20",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.jar",
-      "sha256": "9adb4093a9615896671f90d8fd0ebed56a265c55b9e1ea29e7915d86e8e0022d",
+      "sha256": "ebaa0c580bac209b21300dc5ab1ee51c901e6e5259f91d5985da24db35610bb3",
       "java": 17,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -21,7 +21,7 @@
     {
       "minecraft": "1.20.1",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.1.jar",
-      "sha256": "ecefdd79a11859764da305597566c5bb62de81e505e39eb24d73086e4d2aeffd",
+      "sha256": "1975c28572d8db5b144f8aa5e141a2a2a176872f5cd44c6e2e892c91bece3f95",
       "java": 17,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -35,7 +35,7 @@
     {
       "minecraft": "1.20.2",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.2.jar",
-      "sha256": "5a8d618f55485918fae17d73e5b0f6bd9b80291b0f5a86cf7a5dd82fcec762ef",
+      "sha256": "286c735f86aaafee80ff950bc9c598e7321498848c938e84909d3c1cd841992c",
       "java": 17,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -49,7 +49,7 @@
     {
       "minecraft": "1.20.3",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.3.jar",
-      "sha256": "e79c7e5676874355ad7e1c19033e8258dfe9c813138b346f547f3facbbd32de9",
+      "sha256": "b00ca5b9fb752da33e58e8032bd78ef574304b42e00189ff15eb4e00d5783465",
       "java": 17,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -63,7 +63,7 @@
     {
       "minecraft": "1.20.4",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.4.jar",
-      "sha256": "33df42e0209ac86355b0bd07397678a97e9bd3d2919b9b275d9b6e94699cb9df",
+      "sha256": "5df5baf85580f279e8e5dae7c6b60d68b629d97d13ffce574d128d23d0d15dc2",
       "java": 17,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -77,7 +77,7 @@
     {
       "minecraft": "1.20.5",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.5.jar",
-      "sha256": "78cabb65ae3f50fbbe0f9f0d98545dfb9c5a13aa290f7b03aeb96a0ec9c0ddea",
+      "sha256": "62796a50668d5cc205e811af1b7e57aeac2ccaaade16e9b4d08bce566c6d3e49",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -91,7 +91,7 @@
     {
       "minecraft": "1.20.6",
       "jar": "jars/shieldstatus-1.0.0+mc1.20.6.jar",
-      "sha256": "75edb039bfb9b94e4ac8cc2e5fb623e7579a0217fa0e964ec2d853a8b547fcb7",
+      "sha256": "719a739d4a172ecff3344d7289ea6cda0114741297b8475b1605016058607139",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -105,7 +105,7 @@
     {
       "minecraft": "1.21",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.jar",
-      "sha256": "2ddd5889f2c1acb79b1cd270a4c0252d934ea2741cf88297d436e67ee8a0d382",
+      "sha256": "c0d54131aa964597aa9cc6c7b7ac38dcf9b1bbb784763236ebcb32ef1a42a412",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -119,7 +119,7 @@
     {
       "minecraft": "1.21.1",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.1.jar",
-      "sha256": "35cbfc992f7c9e4e33b4b5f2907d3645787de7dc56627c7dd1a83d80e32ce52f",
+      "sha256": "5df14a3326c7f71dd7d7b72c71fd4961d908420c5ad7fec143b7e803e97bc362",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -133,7 +133,7 @@
     {
       "minecraft": "1.21.2",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.2.jar",
-      "sha256": "21bfdde548b6cc6e6460c2242c9bf497b0330a7b089a8da96fbdfbb82c8da49f",
+      "sha256": "52e4cb63430de5c98c2b14d7a4b9d649128fe14a631ab12500236b60c8cf4a2c",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -147,7 +147,7 @@
     {
       "minecraft": "1.21.3",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.3.jar",
-      "sha256": "19295d5deb0fd0a91f22ce5796581abc3f0eac9e1442f8daaec5d6332085f9a9",
+      "sha256": "37e01ef17374574091c5b6d415b941845c03578ca447d324126173d363241e3f",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -161,7 +161,7 @@
     {
       "minecraft": "1.21.4",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.4.jar",
-      "sha256": "3f85cf8fc63cdf0c359bfc8786d522fc486f87d8c3ad9c96656887cb4d8c2147",
+      "sha256": "34f0b5bec00eac1f0f3cf1401f6b14fd22437b658d8c27a0e805338b979fb0b8",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -175,7 +175,7 @@
     {
       "minecraft": "1.21.5",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.5.jar",
-      "sha256": "e94c235992d5e57e6c5f374d73f8bd5b7e31507e7cb2687306a5b252876b444c",
+      "sha256": "622acdc2a6f6e756b9c9f955bbdc4b954045906219d8de9e4159f36e0f53a3b8",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -189,7 +189,7 @@
     {
       "minecraft": "1.21.6",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.6.jar",
-      "sha256": "e494d5a7571db874d29ee180b68a30b7bee60d34bb2eb8b80b86a309d1b2db0c",
+      "sha256": "123516166fa1cc0fac09ae1c9bf2054a7f2c2a368bf00bcc19c633744dce82e3",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -203,7 +203,7 @@
     {
       "minecraft": "1.21.7",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.7.jar",
-      "sha256": "08def6a3640d7e28156a8001290702765280fecc76e24042c9cf89020f7274a9",
+      "sha256": "467890f19a35563b11cb0949650bc9866da081c799be9326353c2d76de5f10e0",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -217,7 +217,7 @@
     {
       "minecraft": "1.21.8",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.8.jar",
-      "sha256": "31432825058887804b9ecf821da1df33fb5e2abf7e5222065488f2d7d9dcc603",
+      "sha256": "6b9b1c101dd8d32e99d354810252195f67dcd05e46fa1f037c0246348b6610a6",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -231,7 +231,7 @@
     {
       "minecraft": "1.21.9",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.9.jar",
-      "sha256": "9636136ffd45dd4e689899468aaa6a9625d4bca1f981f2db5ee56ca1a562a5ed",
+      "sha256": "69ada9f829790803bfcc2c7e6d809f78c0a316b5c802c1e5ff5c4c1723a382f1",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -245,7 +245,7 @@
     {
       "minecraft": "1.21.10",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.10.jar",
-      "sha256": "f4df6298a0f815a6ba1e003f3222d6c3cd8fff59bcda0c1e71fff209e0e524f0",
+      "sha256": "c3e9ef713c28b49690d5152728334e310f8035c10270af8cd9198ba30a6cb35a",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -259,7 +259,7 @@
     {
       "minecraft": "1.21.11",
       "jar": "jars/shieldstatus-1.0.0+mc1.21.11.jar",
-      "sha256": "54a5b0be8af3808345eb7b9ef2720f17188b31192b0c4263a3f407176b7ca732",
+      "sha256": "dc20013977ae1097687092e3ee5a96e1bde4dfb1d79728af72a2569ba0bf8ae4",
       "java": 21,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",
@@ -273,7 +273,7 @@
     {
       "minecraft": "26.3",
       "jar": "jars/shieldstatus-1.0.0+mc26.3.jar",
-      "sha256": "cbdf855efb3093474c902f68196ec1a7ae9d075006a79abd487b7eb9a7920a13",
+      "sha256": "944313331b98b08f50121c246d8a3f59a004201ab2c90ea51ec9f691c78c1361",
       "java": 25,
       "fabricLoader": ">=0.15.0",
       "fabricApi": "required",

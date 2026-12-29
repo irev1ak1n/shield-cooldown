@@ -14,6 +14,6 @@ final class KeyBinds {
         KeyMapping.Category category = KeyMapping.Category.register(
                 ResourceLocation.fromNamespaceAndPath("shieldstatus", "main"));
         return KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.shieldstatus.open", InputConstants.Type.KEYSYM, 79, category));
+                "key.shieldstatus.open", InputConstants.Type.KEYSYM, 75, category));
     }
 }

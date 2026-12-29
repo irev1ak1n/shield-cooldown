@@ -10,6 +10,6 @@ final class KeyBinds {
 
     static KeyMapping register() {
         return KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.shieldstatus.open", InputConstants.Type.KEYSYM, 79, "key.categories.shieldstatus"));
+                "key.shieldstatus.open", InputConstants.Type.KEYSYM, 75, "key.categories.shieldstatus"));
     }
 }

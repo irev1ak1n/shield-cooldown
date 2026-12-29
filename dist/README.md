@@ -20,11 +20,11 @@ There are no HUD elements or sounds.
 
 ## Settings menu
 
-Open it with the **O** key (change it under Options > Controls > Key Binds > ShieldStatus), or with the config button in Mod Menu if you have it installed. Mod Menu is optional. Fabric API is the only required dependency.
+Open it with the **K** key (change it under Options > Controls > Key Binds > Shield Status), or with the config button in Mod Menu if you have it installed. Mod Menu is optional. Fabric API is the only required dependency.
 
 **Shield Position**
 - *Lower Shield* turns the lowering on or off. Off gives the vanilla position and keeps your heights.
-- *Holding Height* and *Blocking Height* set how far the first-person shield is lowered, from 0.00 (vanilla) to 0.60 in steps of 0.01. Defaults are 0.25 and 0.23. The two are independent.
+- *Holding Height* and *Blocking Height* set how far the first-person shield is lowered, from 0% (vanilla) to 100% (the lowest position) in steps of 1%. Defaults are 63% and 38%. The two are independent.
 
 **Shield Colors**
 - *Shield Coloring* turns the tint on or off. Off gives vanilla colors and keeps your colors.
@@ -77,6 +77,7 @@ Each jar is built for exactly one Minecraft version. Use the jar that matches yo
 | 1.21.11 | 21 | `shieldstatus-1.0.0+mc1.21.11.jar` | yes | not done |
 | 26.3 | 25 | `shieldstatus-1.0.0+mc26.3.jar` | yes | not done |
 <!-- /COMPAT_TABLE -->
+
 
 
 

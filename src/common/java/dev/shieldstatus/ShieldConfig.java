@@ -20,6 +20,7 @@ public final class ShieldConfig {
     public static final int DELAY = 2;
 
     // The hand anchor sits 0.52 below the eye line. Past 0.6 it is below the screen at any field of view.
+    public static final double MAX_HOLD = 0.40;
     public static final double MAX_DROP = 0.60;
     public static final double DEFAULT_HOLD = 0.25;
     public static final double DEFAULT_BLOCK = 0.23;
@@ -58,12 +59,12 @@ public final class ShieldConfig {
     }
 
     public static void setHold(double value) {
-        holdDrop = clampDrop(value);
+        holdDrop = clampDrop(value, MAX_HOLD);
         dirty = true;
     }
 
     public static void setBlock(double value) {
-        blockDrop = clampDrop(value);
+        blockDrop = clampDrop(value, MAX_DROP);
         dirty = true;
     }
 
@@ -91,12 +92,11 @@ public final class ShieldConfig {
         dirty = true;
     }
 
-    public static double clampDrop(double value) {
+    public static double clampDrop(double value, double max) {
         if (Double.isNaN(value) || Double.isInfinite(value)) {
             return 0;
         }
-        double rounded = Math.round(value * 100.0) / 100.0;
-        return Math.max(0, Math.min(MAX_DROP, rounded));
+        return Math.max(0, Math.min(max, value));
     }
 
     /** Parses "#RRGGBB", "RRGGBB" or "#RGB". Returns -1 for anything else, including partial input. */
@@ -168,8 +168,8 @@ public final class ShieldConfig {
         JsonObject lower = obj(root, "lowerShield");
         if (lower != null) {
             lowerEnabled = bool(lower, "enabled", true);
-            holdDrop = number(lower, "holdingHeight", DEFAULT_HOLD);
-            blockDrop = number(lower, "blockingHeight", DEFAULT_BLOCK);
+            holdDrop = number(lower, "holdingHeight", DEFAULT_HOLD, MAX_HOLD);
+            blockDrop = number(lower, "blockingHeight", DEFAULT_BLOCK, MAX_DROP);
         }
         JsonObject tint = obj(root, "shieldColors");
         if (tint != null) {
@@ -194,12 +194,12 @@ public final class ShieldConfig {
         return fallback;
     }
 
-    private static double number(JsonObject o, String key, double fallback) {
+    private static double number(JsonObject o, String key, double fallback, double max) {
         JsonElement e = o.get(key);
         if (e != null && e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber()) {
             double v = e.getAsDouble();
             if (!Double.isNaN(v) && !Double.isInfinite(v)) {
-                return clampDrop(v);
+                return clampDrop(v, max);
             }
         }
         return fallback;

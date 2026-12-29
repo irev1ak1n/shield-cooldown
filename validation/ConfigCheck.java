@@ -25,10 +25,9 @@ public class ConfigCheck {
         check("toggles on by default", ShieldConfig.lowerEnabled && ShieldConfig.colorEnabled);
 
         // slider range and precision
-        check("clamp low", ShieldConfig.clampDrop(-1) == 0);
-        check("clamp high", ShieldConfig.clampDrop(5) == ShieldConfig.MAX_DROP);
-        check("round to 0.01", ShieldConfig.clampDrop(0.234) == 0.23 && ShieldConfig.clampDrop(0.236) == 0.24);
-        check("NaN becomes 0", ShieldConfig.clampDrop(Double.NaN) == 0);
+        check("clamp low", ShieldConfig.clampDrop(-1, 0.6) == 0);
+        check("clamp high", ShieldConfig.clampDrop(5, 0.6) == ShieldConfig.MAX_DROP);
+        check("NaN becomes 0", ShieldConfig.clampDrop(Double.NaN, 0.6) == 0);
         check("steps of 0.01 over full range", (int) Math.round(ShieldConfig.MAX_DROP * 100) == 60);
 
         // hex parsing
@@ -81,7 +80,7 @@ public class ConfigCheck {
         Files.writeString(file, "{\"lowerShield\":{\"holdingHeight\":99,\"blockingHeight\":\"x\"},"
                 + "\"shieldColors\":{\"ready\":\"#nothex\",\"disabled\":\"#00FF00\"}}");
         ShieldConfig.load(file);
-        check("out of range value is clamped", ShieldConfig.holdDrop == ShieldConfig.MAX_DROP);
+        check("out of range value is clamped", ShieldConfig.holdDrop == ShieldConfig.MAX_HOLD);
         check("wrong type falls back", ShieldConfig.blockDrop == 0.23);
         check("bad hex falls back", ShieldConfig.color(0) == 0x40FF40);
         check("good hex kept", ShieldConfig.color(1) == 0x00FF00);
