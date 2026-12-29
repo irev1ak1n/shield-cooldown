@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "id": "shieldstatus-itest",
-  "version": "1.0.0",
-  "name": "ShieldStatus integration test driver",
-  "environment": "client",
-  "entrypoints": { "client": ["dev.shieldstatus.itest.ItestMod"] },
-  "depends": { "shieldstatus": "*" }
-}

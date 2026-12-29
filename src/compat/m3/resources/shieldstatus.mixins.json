@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.shieldstatus.mixin",
+  "compatibilityLevel": "${mixinLevel}",
+  "client": [
+    "BewlrMixin",
+    "ModelPartMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

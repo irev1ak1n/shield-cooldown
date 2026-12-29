@@ -1,57 +1,78 @@
 # ShieldStatus
 
-A small client-side Fabric mod that shows your shield status, cooldown and durability on the HUD.
+A small client-side Fabric mod that colors your shield by its current state. That is all it does.
 
-- **Green**: shield equipped and ready.
-- **Yellow**: you are blocking.
-- **Red**: shield disabled, with a countdown taken from the game's own item cooldown.
-- **Hidden**: no shield equipped (configurable).
+| Color | Meaning |
+|---|---|
+| Green | The shield is ready and can block |
+| Yellow | The shield is being raised but can't block yet (the short start-up delay) |
+| Red | The shield is disabled and on cooldown |
 
-It works with the shield in the main hand or the offhand, needs nothing on the server, sends no packets and has no telemetry.
+The color is applied to the shield you hold, in the first-person view and in third person. It is also applied to the shield icon in the hotbar and inventory. The vanilla texture, shape, shading and animations stay as they are. The color changes immediately, with no fading. Main hand and offhand both work.
 
-## Features
+Only your own shields are affected. Other players' shields look the same as in vanilla.
 
-- Crosshair indicator and hotbar / offhand slot highlight
-- Three styles: minimal colored dot, cooldown progress bar, colored shield icon with countdown
-- Shield durability as numbers (`36/336`) or percent, with a configurable low-durability warning
-- Estimated shield cooldown of opponents you disable (marked with `~`, shown for up to 3 opponents)
-- Optional sound when your shield is ready again
-- In-game settings screen (default key: **K**, rebindable in Controls) with colors, position, scale, opacity, every component toggle and reset to defaults
-- Settings are saved to `config/shieldstatus.properties`
+There are no menus, HUD elements, sounds or settings.
 
-The opponent timer is an estimate. It starts only when you hit a player and the game then announces that their shield was disabled. The length is a setting (default 5 s, the vanilla axe value) because the client cannot see enchantment-based changes to it.
+## Requirements
 
-## Installation
+- Minecraft 1.20 to 1.21.11, or 26.3
+- Fabric Loader 0.15 or newer
+- [Fabric API](https://modrinth.com/mod/fabric-api)
+- Java 17 for 1.20 to 1.20.4, Java 21 for 1.20.5 to 1.21.11, Java 25 for 26.3
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
-2. Install [Fabric API](https://modrinth.com/mod/fabric-api).
-3. Put the `shieldstatus-<version>+mc<minecraft version>.jar` that matches your game into your `mods` folder.
+The mod is client-side only. It works on any server and does not need to be installed on the server.
 
-Client only. Do not install it on a server.
+## Install
+
+1. Install Fabric Loader and Fabric API for your Minecraft version.
+2. Put the matching `shieldstatus-<version>+mc<minecraft>.jar` into your `mods` folder.
+
+Each jar is built for exactly one Minecraft version. Use the jar that matches your game.
 
 ## Compatibility
 
-Each Minecraft version has its own jar. Java requirements: 17 for 1.20 - 1.20.4, 21 for 1.20.5 - 1.21.11, 25 for 26.3.
-
 <!-- COMPAT_TABLE -->
+| Minecraft | Java | Jar | Built | Tested in game |
+|---|---|---|---|---|
+| 1.20 | 17 | `shieldstatus-1.0.0+mc1.20.jar` | yes | not done |
+| 1.20.1 | 17 | `shieldstatus-1.0.0+mc1.20.1.jar` | yes | not done |
+| 1.20.2 | 17 | `shieldstatus-1.0.0+mc1.20.2.jar` | yes | not done |
+| 1.20.3 | 17 | `shieldstatus-1.0.0+mc1.20.3.jar` | yes | not done |
+| 1.20.4 | 17 | `shieldstatus-1.0.0+mc1.20.4.jar` | yes | not done |
+| 1.20.5 | 21 | `shieldstatus-1.0.0+mc1.20.5.jar` | yes | not done |
+| 1.20.6 | 21 | `shieldstatus-1.0.0+mc1.20.6.jar` | yes | not done |
+| 1.21 | 21 | `shieldstatus-1.0.0+mc1.21.jar` | yes | not done |
+| 1.21.1 | 21 | `shieldstatus-1.0.0+mc1.21.1.jar` | yes | not done |
+| 1.21.2 | 21 | `shieldstatus-1.0.0+mc1.21.2.jar` | yes | not done |
+| 1.21.3 | 21 | `shieldstatus-1.0.0+mc1.21.3.jar` | yes | not done |
+| 1.21.4 | 21 | `shieldstatus-1.0.0+mc1.21.4.jar` | yes | not done |
+| 1.21.5 | 21 | `shieldstatus-1.0.0+mc1.21.5.jar` | yes | not done |
+| 1.21.6 | 21 | `shieldstatus-1.0.0+mc1.21.6.jar` | yes | not done |
+| 1.21.7 | 21 | `shieldstatus-1.0.0+mc1.21.7.jar` | yes | not done |
+| 1.21.8 | 21 | `shieldstatus-1.0.0+mc1.21.8.jar` | yes | not done |
+| 1.21.9 | 21 | `shieldstatus-1.0.0+mc1.21.9.jar` | yes | not done |
+| 1.21.10 | 21 | `shieldstatus-1.0.0+mc1.21.10.jar` | yes | not done |
+| 1.21.11 | 21 | `shieldstatus-1.0.0+mc1.21.11.jar` | yes | not done |
+| 26.3 | 25 | `shieldstatus-1.0.0+mc26.3.jar` | yes | not done |
+<!-- /COMPAT_TABLE -->
 
 ## Known limitations
 
-- Opponent cooldowns are estimates and use the configured duration, not the real one.
-- Opponents are only tracked while their entity is loaded on your client.
-- The settings screen uses the vanilla screen background of each version, so it may look dimmed or blurred on newer versions.
-- Mod Menu integration is not included; use the keybinding.
-- The countdown starts counting from the first tick the client sees the cooldown, so it can lag the server by a tick.
+- The tint is a color multiplier on the vanilla texture, so the result depends on the shield's own colors. Shields with banner patterns are tinted too, but on 1.21.9 and newer the pattern layer keeps its own colors.
+- Cooldown is vanilla's own item cooldown, so every shield you carry turns red together.
+- On 1.21.6 and newer, shield icons are redrawn every frame so the color can change at once. That costs a little rendering time per visible shield icon.
+- Not combined with other mods that replace the shield renderer.
 
 ## Building
 
-Requires JDK 25 to run Gradle 9.9+. Pick the Minecraft version with a property:
+Needs JDK 25 and Gradle 9.9 or newer. Pick the Minecraft version with `-Pmc`:
 
 ```
 gradle build -Pmc=1.21.1
 ```
 
-The version table is in `versions.json`; the shared logic and its unit tests are in `core/`.
+The jar ends up in `build/libs`. Per-version settings are in `versions.json`.
 
 ## License
 

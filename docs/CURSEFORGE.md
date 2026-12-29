@@ -1,14 +1,15 @@
-ShieldStatus is a small client-side Fabric mod that shows your shield status on the HUD.
+# ShieldStatus
 
-Features:
-- Ready / blocking / disabled colors on the crosshair and the shield's slot, main hand or offhand
-- Cooldown countdown taken from the game's own item cooldown
-- Shield durability (numbers or percent) with a configurable low-durability warning
-- Estimated shield cooldown for opponents you disable, marked with ~
-- Three display styles, custom colors, position, scale and opacity
-- Optional sound when your shield is ready again
-- In-game settings screen (default key: K) and saved config
+Your shield changes color to show its state, so you can tell at a glance whether you can block.
 
-Requires Fabric Loader and Fabric API. Client side only; do not install on a server. It sends no packets and collects no data.
+- **Green**: ready, you can block
+- **Yellow**: being raised, can't block yet
+- **Red**: disabled, on cooldown
 
-Opponent cooldowns are estimates because the client cannot see the real value.
+It tints the shield in your hand (both hands) and its icon in the hotbar and inventory. Texture, shape and animations stay vanilla. Only your own shields are changed.
+
+No menus, no HUD, no sounds, no settings.
+
+**Client-side only.** Works on any server. Requires Fabric API.
+
+Supports Minecraft 1.20 - 1.21.11 and 26.3. Each file is built for one Minecraft version, so download the one that matches your game.

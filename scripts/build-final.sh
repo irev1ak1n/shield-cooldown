@@ -3,7 +3,7 @@
 ROOT=/d/mc-dev/shield-cooldown
 W=/d/mc-dev/work/$1; shift
 mkdir -p $W
-for f in src core/src core/build.gradle versions.json build.gradle settings.gradle gradle.properties LICENSE; do
+for f in src versions.json build.gradle settings.gradle gradle.properties LICENSE; do
   mkdir -p $W/$(dirname $f); rm -rf $W/$f; cp -r $ROOT/$f $W/$f
 done
 export JAVA_HOME=D:/mc-dev/tools/jdk25x/jdk-25.0.5.1+2

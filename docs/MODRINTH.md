@@ -1,17 +1,15 @@
 # ShieldStatus
 
-See your shield at a glance. A light, client-side HUD for Fabric that shows whether your shield is ready, blocking or disabled, how long until it works again, and how worn it is.
+Your shield changes color to show its state, so you can tell at a glance whether you can block.
 
-**What you get**
-- Green / yellow / red state on your crosshair and on the shield's hotbar or offhand slot
-- Exact cooldown countdown after an axe disables your shield
-- Durability as numbers or percent, with a low-durability warning
-- An estimated countdown for opponents whose shield you disabled
-- Three styles (dot, progress bar, icon), colors, position, scale and opacity, all in an in-game settings screen (press K)
+- **Green**: ready, you can block
+- **Yellow**: being raised, can't block yet
+- **Red**: disabled, on cooldown
 
-**Good to know**
-- Client-side only. Nothing to install on the server, no extra packets, no telemetry.
-- Requires Fabric API.
-- Opponent timers are estimates and are marked with `~`.
+It tints the shield in your hand (both hands) and its icon in the hotbar and inventory. Texture, shape and animations stay vanilla. Only your own shields are changed.
 
-Not affiliated with Mojang or Microsoft. MIT licensed.
+No menus, no HUD, no sounds, no settings.
+
+**Client-side only.** Works on any server. Requires Fabric API.
+
+Supports Minecraft 1.20 - 1.21.11 and 26.3. Each file is built for one Minecraft version, so download the one that matches your game.

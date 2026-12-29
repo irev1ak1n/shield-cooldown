@@ -64,20 +64,16 @@ for mc, cfg in versions.items():
         "adapterGroup": cfg["group"],
         "compiled": True,
         "buildValidated": True,
-        "devEnvironmentLaunch": v.get("devLaunch", False),
-        "scenarioRunOnRealClients": v.get("scenario", False),
-        "productionJarLaunched": False,
         "manualVerification": v.get("manual", "not done"),
-        "releaseReady": True,
         "notes": v.get("notes", ""),
     })
 open(os.path.join(DIST, "release-manifest.json"), "w").write(json.dumps(manifest, indent=2))
 open(os.path.join(DIST, "SHA256SUMS"), "w").write("\n".join(sums) + "\n")
 
-rows = ["| Minecraft | Java | Jar | Built and checked | Real client launch (dev environment) | Scripted PvP scenario on real clients | Hand-tested |", "|---|---|---|---|---|---|---|"]
+rows = ["| Minecraft | Java | Jar | Built | Tested in game |", "|---|---|---|---|---|"]
 for r in manifest["releases"]:
     yn = lambda b: "yes" if b else "no"
-    rows.append(f"| {r['minecraft']} | {r['java']} | `{os.path.basename(r['jar'])}` | {yn(r['buildValidated'])} | {yn(r['devEnvironmentLaunch'])} | {yn(r['scenarioRunOnRealClients'])} | {r['manualVerification']} |")
+    rows.append(f"| {r['minecraft']} | {r['java']} | `{os.path.basename(r['jar'])}` | {yn(r['buildValidated'])} | {r['manualVerification']} |")
 table = "\n".join(rows)
 rd = open(os.path.join(ROOT, "README.md")).read()
 rd = re.sub(r"<!-- COMPAT_TABLE -->.*?(<!-- /COMPAT_TABLE -->|(?=\n## Known))", "<!-- COMPAT_TABLE -->\n" + table + "\n<!-- /COMPAT_TABLE -->\n", rd, flags=re.S)

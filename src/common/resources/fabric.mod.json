@@ -3,11 +3,10 @@
   "id": "shieldstatus",
   "version": "${version}",
   "name": "ShieldStatus",
-  "description": "Client-side HUD for shield status, cooldowns and durability.",
-  "authors": ["ShieldStatus contributors"],
+  "description": "Colors your shield by state: green when ready, yellow while it is being raised, red while it is on cooldown.",
+  "authors": ["Illia Reviakin"],
   "license": "MIT",
   "environment": "client",
-  "entrypoints": { "client": ["dev.shieldstatus.ShieldStatusMod"] },
   "mixins": [ { "config": "shieldstatus.mixins.json", "environment": "client" } ],
   "depends": {
     "fabricloader": ">=0.15.0",
