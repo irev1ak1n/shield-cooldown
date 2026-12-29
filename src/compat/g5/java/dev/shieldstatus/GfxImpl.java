@@ -1,14 +1,14 @@
 package dev.shieldstatus;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
 final class GfxImpl implements Gfx {
-    private final GuiGraphics g;
+    private final GuiGraphicsExtractor g;
     private final Font font;
 
-    GfxImpl(GuiGraphics g, Font font) {
+    GfxImpl(GuiGraphicsExtractor g, Font font) {
         this.g = g;
         this.font = font;
     }
@@ -20,7 +20,7 @@ final class GfxImpl implements Gfx {
 
     @Override
     public void text(String s, int x, int y, int argb) {
-        g.drawString(font, s, x, y, argb, true);
+        g.text(font, s, x, y, argb, true);
     }
 
     @Override
@@ -30,26 +30,26 @@ final class GfxImpl implements Gfx {
 
     @Override
     public void item(ItemStack stack, int x, int y) {
-        g.renderItem(stack, x, y);
+        g.item(stack, x, y);
     }
 
     @Override
     public void push() {
-        g.pose().pushPose();
+        g.pose().pushMatrix();
     }
 
     @Override
     public void translate(float x, float y) {
-        g.pose().translate(x, y, 0f);
+        g.pose().translate(x, y);
     }
 
     @Override
     public void scale(float s) {
-        g.pose().scale(s, s, 1f);
+        g.pose().scale(s, s);
     }
 
     @Override
     public void pop() {
-        g.pose().popPose();
+        g.pose().popMatrix();
     }
 }

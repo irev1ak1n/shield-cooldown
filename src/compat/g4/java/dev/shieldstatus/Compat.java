@@ -1,12 +1,12 @@
 package dev.shieldstatus;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -18,8 +18,8 @@ final class Compat {
     }
 
     static KeyMapping registerConfigKey() {
-        return KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.shieldstatus.config", InputConstants.Type.KEYSYM, 75, "key.categories.shieldstatus"));
+        KeyMapping.Category cat = KeyMapping.Category.register(ResourceLocation.fromNamespaceAndPath("shieldstatus", "main"));
+        return KeyBindingHelper.registerKeyBinding(new KeyMapping("key.shieldstatus.config", 75, cat));
     }
 
     static void registerHud(HudCallback cb) {
@@ -30,6 +30,14 @@ final class Compat {
             }
             cb.render(new GfxImpl(graphics, mc.font), mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
         });
+    }
+
+    static Screen currentScreen(Minecraft mc) {
+        return mc.screen;
+    }
+
+    static void setScreen(Minecraft mc, Screen s) {
+        mc.setScreen(s);
     }
 
     static Screen createConfigScreen(Screen parent) {
@@ -46,7 +54,7 @@ final class Compat {
     }
 
     static int selectedSlot(Player p) {
-        return p.getInventory().selected;
+        return p.getInventory().getSelectedSlot();
     }
 
     static boolean offhandOnRight(Minecraft mc) {

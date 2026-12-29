@@ -1,7 +1,7 @@
 package dev.shieldstatus;
 
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -70,10 +70,10 @@ final class ConfigScreenImpl extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int pages = (rows.size() + PAGE_SIZE - 1) / PAGE_SIZE;
-        g.drawCenteredString(font, "ShieldStatus  (" + (page + 1) + "/" + pages + ")", width / 2, Math.max(8, height / 2 - 70 - 16), 0xFFFFFF);
-        super.render(g, mouseX, mouseY, delta);
+        g.centeredText(font, "ShieldStatus  (" + (page + 1) + "/" + pages + ")", width / 2, Math.max(8, height / 2 - 70 - 16), 0xFFFFFF);
+        super.extractRenderState(g, mouseX, mouseY, delta);
     }
 
     @Override
@@ -84,6 +84,6 @@ final class ConfigScreenImpl extends Screen {
     @Override
     public void onClose() {
         ConfigStore.save(ShieldStatusMod.config);
-        minecraft.setScreen(parent);
+        Compat.setScreen(minecraft, parent);
     }
 }

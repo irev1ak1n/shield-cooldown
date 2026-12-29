@@ -1,35 +1,43 @@
 package dev.shieldstatus;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/** Calls whose shape differs between Minecraft versions. This is the 1.20 - 1.20.4 flavour. */
+/** Calls whose shape differs between Minecraft versions. This is the 26.x flavour. */
 final class Compat {
     private Compat() {
     }
 
     static KeyMapping registerConfigKey() {
-        return KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.shieldstatus.config", InputConstants.Type.KEYSYM, 75, "key.categories.shieldstatus"));
+        KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("shieldstatus", "main"));
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key.shieldstatus.config", 75, cat));
     }
 
     static void registerHud(HudCallback cb) {
-        HudRenderCallback.EVENT.register((graphics, delta) -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("shieldstatus", "hud"), (extractor, delta) -> {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.options.hideGui || mc.player == null) {
+            if (mc.player == null) {
                 return;
             }
-            cb.render(new GfxImpl(graphics, mc.font), mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+            cb.render(new GfxImpl(extractor, mc.font), mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
         });
+    }
+
+    static Screen currentScreen(Minecraft mc) {
+        return mc.gui.screen();
+    }
+
+    static void setScreen(Minecraft mc, Screen s) {
+        mc.gui.setScreen(s);
     }
 
     static Screen createConfigScreen(Screen parent) {
@@ -46,7 +54,7 @@ final class Compat {
     }
 
     static int selectedSlot(Player p) {
-        return p.getInventory().selected;
+        return p.getInventory().getSelectedSlot();
     }
 
     static boolean offhandOnRight(Minecraft mc) {

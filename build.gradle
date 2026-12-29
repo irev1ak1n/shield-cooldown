@@ -50,6 +50,35 @@ sourceSets {
     }
 }
 
+def itestRole = findProperty('itest')
+if (itestRole) {
+    sourceSets {
+        itest {
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath
+        }
+    }
+    loom {
+        mods {
+            itest { sourceSet sourceSets.itest }
+            main { sourceSet sourceSets.main }
+        }
+        runs {
+            client {
+                source sourceSets.itest
+                runDir "run-itest-${itestRole}"
+                if (itestRole == 'smoke') {
+                    programArgs '--username', 'Smoke', '--width', '854', '--height', '480'
+                } else {
+                    programArgs '--username', (itestRole == 'defender' ? 'Defender' : 'Attacker'), '--quickPlayMultiplayer', 'localhost:25599', '--width', '854', '--height', '480'
+                }
+                vmArg "-Dshieldstatus.itest.role=${itestRole}"
+                vmArg "-Dshieldstatus.itest.components=${mc !in ['1.20','1.20.1','1.20.2','1.20.3','1.20.4']}"
+            }
+        }
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.release = javaVer
     options.encoding = 'UTF-8'
@@ -63,4 +92,8 @@ processResources {
 
 jar {
     from('LICENSE') { rename { "${it}_shieldstatus" } }
+}
+
+tasks.matching { it.name == 'runClient' }.configureEach {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(javaVer) }
 }

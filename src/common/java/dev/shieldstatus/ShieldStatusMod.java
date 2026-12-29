@@ -46,7 +46,7 @@ public final class ShieldStatusMod implements ClientModInitializer {
     private static void onTick(Minecraft mc) {
         if (configKey != null) {
             while (configKey.consumeClick()) {
-                mc.setScreen(Compat.createConfigScreen(mc.screen));
+                Compat.setScreen(mc, Compat.createConfigScreen(Compat.currentScreen(mc)));
             }
         }
         tick++;

@@ -6,3 +6,7 @@ run/
 dist/work/
 .tools/
 build-logs/
+run*/
+*.log
+screenshots/
+dist/work/

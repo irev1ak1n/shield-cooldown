@@ -32,6 +32,14 @@ final class Compat {
         });
     }
 
+    static Screen currentScreen(Minecraft mc) {
+        return mc.screen;
+    }
+
+    static void setScreen(Minecraft mc, Screen s) {
+        mc.setScreen(s);
+    }
+
     static Screen createConfigScreen(Screen parent) {
         return new ConfigScreenImpl(parent);
     }

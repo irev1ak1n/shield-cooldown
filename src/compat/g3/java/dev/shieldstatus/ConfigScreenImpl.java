@@ -84,6 +84,6 @@ final class ConfigScreenImpl extends Screen {
     @Override
     public void onClose() {
         ConfigStore.save(ShieldStatusMod.config);
-        minecraft.setScreen(parent);
+        Compat.setScreen(minecraft, parent);
     }
 }

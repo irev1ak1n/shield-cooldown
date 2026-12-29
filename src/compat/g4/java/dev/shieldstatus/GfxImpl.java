@@ -35,21 +35,21 @@ final class GfxImpl implements Gfx {
 
     @Override
     public void push() {
-        g.pose().pushPose();
+        g.pose().pushMatrix();
     }
 
     @Override
     public void translate(float x, float y) {
-        g.pose().translate(x, y, 0f);
+        g.pose().translate(x, y);
     }
 
     @Override
     public void scale(float s) {
-        g.pose().scale(s, s, 1f);
+        g.pose().scale(s, s);
     }
 
     @Override
     public void pop() {
-        g.pose().popPose();
+        g.pose().popMatrix();
     }
 }

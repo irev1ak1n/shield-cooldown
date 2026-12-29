@@ -32,6 +32,14 @@ final class Compat {
         });
     }
 
+    static Screen currentScreen(Minecraft mc) {
+        return mc.screen;
+    }
+
+    static void setScreen(Minecraft mc, Screen s) {
+        mc.setScreen(s);
+    }
+
     static Screen createConfigScreen(Screen parent) {
         return new ConfigScreenImpl(parent);
     }
@@ -46,7 +54,7 @@ final class Compat {
     }
 
     static int selectedSlot(Player p) {
-        return p.getInventory().selected;
+        return p.getInventory().getSelectedSlot();
     }
 
     static boolean offhandOnRight(Minecraft mc) {
