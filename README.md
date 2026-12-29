@@ -12,6 +12,10 @@ The color is applied to the shield you hold, in the first-person view and in thi
 
 Only your own shields are affected. Other players' shields look the same as in vanilla.
 
+## Lower shield
+
+In first person the shield rests low at the bottom of the screen, so it takes up much less of your view. When you raise it to block, it moves up to the normal vanilla position and animation, then drops back when you let go. This works for the main hand and the offhand, and is on by default. Third-person view, the hotbar and inventory icons, and shield mechanics are not changed.
+
 There are no menus, HUD elements, sounds or settings.
 
 ## Requirements
@@ -56,6 +60,7 @@ Each jar is built for exactly one Minecraft version. Use the jar that matches yo
 | 1.21.11 | 21 | `shieldstatus-1.0.0+mc1.21.11.jar` | yes | not done |
 | 26.3 | 25 | `shieldstatus-1.0.0+mc26.3.jar` | yes | not done |
 <!-- /COMPAT_TABLE -->
+
 
 
 ## Known limitations

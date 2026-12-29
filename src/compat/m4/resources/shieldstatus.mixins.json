@@ -4,6 +4,7 @@
   "package": "dev.shieldstatus.mixin",
   "compatibilityLevel": "${mixinLevel}",
   "client": [
+    "HandRendererMixin",
     "ItemModelResolverMixin",
     "ItemStackRenderStateMixin",
     "ModelPartMixin"
