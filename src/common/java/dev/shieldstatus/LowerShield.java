@@ -10,7 +10,8 @@ import net.minecraft.world.item.Items;
 /** Keeps the first-person shield low: lowest while held, slightly higher while blocking. */
 public final class LowerShield {
     private static final float HOLD_DROP = 0.3f;
-    private static final float BLOCK_DROP = 0.2f;
+    private static final float BLOCK_RISE = 0.07f;
+    private static final float BLOCK_DROP = HOLD_DROP - BLOCK_RISE;
     private static final float EASE = 0.3f;
     private static final float[] drop = new float[2];
 
